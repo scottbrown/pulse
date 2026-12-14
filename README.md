@@ -149,7 +149,7 @@ weights:
 
 ### Prerequisites
 
-- Go 1.21 or higher
+- Go 1.27.5 or higher
 
 ### Building from Source
 
