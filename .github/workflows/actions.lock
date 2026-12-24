@@ -23,7 +23,7 @@ workflows:
         - 'actions/checkout@v3.7.0'
         - 'actions/upload-artifact@v7.0.2'
         - 'anchore/sbom-action@v0.24.0'
-        - 'anchore/scan-action@v6.5.1'
+        - 'anchore/scan-action@v7.4.3'
         - 'github/codeql-action@v4.39.7'
     '.github/workflows/verify-lockfile.yaml':
         - 'actions/checkout@v7.0.1'
@@ -58,9 +58,9 @@ dependencies:
         commit: 'sha1-e22c389904149dbc22b58101806040fa8d37a610'
         owner_id: 16208487
         repo_id: 399925381
-    'anchore/scan-action@v6.5.1':
-        ref: 'v6.5.1'
-        commit: 'sha1-1638637db639e0ade3258b51db49a9a137574c3e'
+    'anchore/scan-action@v7.4.3':
+        ref: 'v7.4.3'
+        commit: 'sha1-11983a512817154c80a9db660c1a184be7513ed6'
         owner_id: 16208487
         repo_id: 212692077
     'arduino/setup-task@v2.0.0':
