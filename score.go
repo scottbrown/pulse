@@ -451,13 +451,8 @@ func (s *ScoreCalculator) CalculateOverallScore() (*OverallScore, error) {
 		return nil, fmt.Errorf("no categories with metrics found")
 	}
 
-	// Calculate overall score as weighted sum of category scores
-	var overallScore int
-	var weightedSum float64
-	for i := 0; i < len(scores); i++ {
-		weightedSum += float64(scores[i]) * weights[i]
-	}
-	overallScore = int(weightedSum)
+	// Normalize by the weights of categories with metrics.
+	overallScore := calculateWeightedAverage(scores, weights)
 
 	// Calculate KPI and KRI scores
 	var kpiScore, kriScore int

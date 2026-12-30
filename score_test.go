@@ -367,3 +367,50 @@ func TestScoreCalculator(t *testing.T) {
 		t.Errorf("Expected KRI score 30 for value 15, got %d", calculateKRIScore(15, kri))
 	}
 }
+
+func TestCalculateOverallScoreNormalizesWeights(t *testing.T) {
+	config := &MetricsConfig{Categories: []Category{
+		{ID: "a", KPIs: []KPI{{ID: "rate", ScoringBands: []ScoringBand{{Score: 95}}}}},
+		{ID: "b", KPIs: []KPI{{ID: "rate", ScoringBands: []ScoringBand{{Score: 60}}}}},
+	}}
+	a := Metric{Reference: "a.KPI.rate"}
+	b := Metric{Reference: "b.KPI.rate"}
+
+	for _, tt := range []struct {
+		name    string
+		metrics []Metric
+		weights CategoryWeights
+		want    int
+	}{
+		{
+			name:    "skip category without metrics",
+			metrics: []Metric{a},
+			weights: CategoryWeights{"a": 0.5, "b": 0.5},
+			want:    95,
+		},
+		{
+			name:    "weights do not sum to one",
+			metrics: []Metric{a, b},
+			weights: CategoryWeights{"a": 0.5, "b": 0.25},
+			want:    83, // (95*2 + 60) / 3
+		},
+		{
+			name:    "mixed explicit and default weights",
+			metrics: []Metric{a, b},
+			weights: CategoryWeights{"a": 0.25},
+			want:    71, // b defaults to 0.5, so (95 + 60*2) / 3
+		},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			levers := &LeversConfig{Weights: Weights{Categories: tt.weights}}
+			processor := NewMetricsProcessor(config, levers, &MetricsData{Metrics: tt.metrics})
+			overall, err := NewScoreCalculator(processor, AverageScoring).CalculateOverallScore()
+			if err != nil {
+				t.Fatal(err)
+			}
+			if overall.Score != tt.want {
+				t.Errorf("overall score = %d, want %d", overall.Score, tt.want)
+			}
+		})
+	}
+}
