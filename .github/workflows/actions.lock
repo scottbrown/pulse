@@ -6,21 +6,21 @@ workflows:
     '.github/workflows/automerge-dependabot.yaml':
         - 'dependabot/fetch-metadata@v2.3.0'
     '.github/workflows/ci.yaml':
-        - 'actions/checkout@v4.4.0'
+        - 'actions/checkout@v7.0.1'
         - 'actions/setup-go@v7.1.0'
         - 'arduino/setup-task@v2.0.0'
     '.github/workflows/release.yaml':
-        - 'actions/checkout@v4.4.0'
+        - 'actions/checkout@v7.0.1'
         - 'actions/setup-go@v7.1.0'
         - 'arduino/setup-task@v2.0.0'
         - 'cyclonedx/gh-gomod-generate-sbom@v2.0.0'
         - 'softprops/action-gh-release@v3.1.0'
     '.github/workflows/sast.yaml':
-        - 'actions/checkout@v4.4.0'
+        - 'actions/checkout@v7.0.1'
         - 'actions/setup-go@v7.1.0'
         - 'github/codeql-action@v4.39.7'
     '.github/workflows/supply-chain-security.yaml':
-        - 'actions/checkout@v3.7.0'
+        - 'actions/checkout@v7.0.1'
         - 'actions/upload-artifact@v7.0.2'
         - 'anchore/sbom-action@v0.24.4'
         - 'anchore/scan-action@v7.4.3'
@@ -28,16 +28,6 @@ workflows:
     '.github/workflows/verify-lockfile.yaml':
         - 'actions/checkout@v7.0.1'
 dependencies:
-    'actions/checkout@v3.7.0':
-        ref: 'v3.7.0'
-        commit: 'sha1-a37ce9120846195fa4ece8f58b268e6043cb2f26'
-        owner_id: 44036562
-        repo_id: 197814629
-    'actions/checkout@v4.4.0':
-        ref: 'v4.4.0'
-        commit: 'sha1-11d5960a326750d5838078e36cf38b85af677262'
-        owner_id: 44036562
-        repo_id: 197814629
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
