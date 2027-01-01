@@ -4,7 +4,7 @@
 version: 'v0.0.3'
 workflows:
     '.github/workflows/automerge-dependabot.yaml':
-        - 'dependabot/fetch-metadata@v2.3.0'
+        - 'dependabot/fetch-metadata@v3.1.0'
     '.github/workflows/ci.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-go@v7.1.0'
@@ -63,9 +63,9 @@ dependencies:
         commit: 'sha1-efc74245d6802c8cefd925620515442756c70d8f'
         owner_id: 29029855
         repo_id: 373930391
-    'dependabot/fetch-metadata@v2.3.0':
-        ref: 'v2.3.0'
-        commit: 'sha1-d7267f607e9d3fb96fc2fbe83e0af444713e90b7'
+    'dependabot/fetch-metadata@v3.1.0':
+        ref: 'v3.1.0'
+        commit: 'sha1-25dd0e34f4fe68f24cc83900b1fe3fe149efef98'
         owner_id: 27347476
         repo_id: 371068214
     'github/codeql-action@v4.39.7':
